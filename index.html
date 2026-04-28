@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Jessa Mae Gil | 3rd Yr IT Student · Interactive Experience Architect</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #04041a;
+      color: #f0f0f0;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ===== ENHANCED PREMIUM BACKGROUND SYSTEM ===== */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 30%, #1a1a3e 0%, #0a0a1a 40%, #02020a 100%);
+      z-index: -3;
+    }
+
+    .luminous-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: -2;
+      animation: orbFloat 18s infinite alternate ease-in-out;
+    }
+
+    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(100, 80, 200, 0.5), rgba(80, 60, 160, 0.1)); top: -200px; left: -200px; animation-duration: 22s; }
+    .orb-2 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(255, 120, 100, 0.35), rgba(200, 80, 60, 0.05)); bottom: -300px; right: -200px; animation-duration: 25s; animation-delay: -5s; }
+    .orb-3 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(80, 200, 180, 0.3), rgba(60, 160, 140, 0.05)); top: 30%; right: 15%; animation-duration: 20s; animation-delay: -3s; }
+    .orb-4 { width: 450px; height: 450px; background: radial-gradient(circle, rgba(255, 200, 80, 0.25), rgba(200, 150, 40, 0.05)); bottom: 20%; left: 10%; animation-duration: 28s; animation-delay: -8s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+      100% { transform: translate(80px, -60px) scale(1.2); opacity: 0.45; }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(100, 80, 200, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(100, 80, 200, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: -1;
+      animation: gridShift 30s linear infinite;
+    }
+
+    @keyframes gridShift { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: -1;
+      animation: noisePulse 8s infinite alternate;
+    }
+
+    @keyframes noisePulse { 0% { opacity: 0.3; } 100% { opacity: 0.6; } }
+
+    .particle {
+      position: fixed;
+      background: radial-gradient(circle, rgba(180, 150, 255, 0.6), rgba(255, 180, 120, 0.2));
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatParticle 20s infinite alternate ease-in-out;
+      box-shadow: 0 0 20px rgba(180, 150, 255, 0.3);
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+      100% { transform: translate(100px, -80px) scale(1.5); opacity: 0.4; }
+    }
+
+    /* ===== NEW NAVIGATION BAR (Inspired by Pinterest Reference) ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      background: rgba(8, 8, 18, 0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(196, 162, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c4a2ff, #ffbc7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    /* Minimalist nav links - exactly as per reference style */
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #e0dcf0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+      position: relative;
+      padding: 0.4rem 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Clean underline hover effect - minimalist like reference */
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c4a2ff, #ffbc7a);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Custom cursor */
+    .custom-cursor {
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(135deg, #c4a2ff, #ffbc7a);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10001;
+      transition: transform 0.1s ease, width 0.2s, height 0.2s;
+      mix-blend-mode: difference;
+      box-shadow: 0 0 15px rgba(196, 162, 255, 0.5);
+    }
+
+    .cursor-trail {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid rgba(196, 162, 255, 0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transition: all 0.15s ease-out;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px rgba(196, 162, 255, 0.2);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6rem 3rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glass morphic cards */
+    .glass-card {
+      background: rgba(15, 15, 30, 0.55);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      border: 1px solid rgba(196, 162, 255, 0.3);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(196, 162, 255, 0.7);
+      background: rgba(25, 25, 48, 0.7);
+      box-shadow: 0 12px 40px rgba(100, 80, 200, 0.25);
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #c4a2ff, #ffbc7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      animation: fadeInUp 0.8s ease;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #c4a2ff 45%, #ffbc7a 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: fadeInUp 0.8s ease 0.1s backwards;
+      text-shadow: 0 0 30px rgba(196, 162, 255, 0.3);
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 1.5rem 0 2rem;
+      color: #c8c4e8;
+      line-height: 1.6;
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile Card */
+    .profile-3d { perspective: 1000px; margin-bottom: 2rem; }
+    .profile-card-3d {
+      background: rgba(20, 18, 45, 0.7);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 2rem;
+      transition: transform 0.3s ease;
+      transform-style: preserve-3d;
+      border: 1px solid rgba(196, 162, 255, 0.4);
+    }
+
+    .profile-section { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center; }
+    .profile-image-wrapper { flex: 0 0 180px; position: relative; }
+    .profile-img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 50%;
+      border: 3px solid #c4a2ff;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(196, 162, 255, 0.3);
+      transition: transform 0.4s ease;
+    }
+    .profile-img:hover { transform: scale(1.03); }
+
+    /* Skills Tags */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.2rem 0 0.5rem; }
+    .skill-tag {
+      background: rgba(196, 162, 255, 0.12);
+      border: 1px solid rgba(196, 162, 255, 0.35);
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      color: #e8e4ff;
+    }
+    .skill-tag:hover {
+      background: rgba(196, 162, 255, 0.3);
+      transform: translateY(-3px) scale(1.05);
+      border-color: #c4a2ff;
+      box-shadow: 0 0 15px rgba(196, 162, 255, 0.4);
+    }
+
+    /* Project Cards */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0; }
+    .project-card {
+      background: rgba(12, 12, 30, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(196, 162, 255, 0.25);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(196, 162, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+    .project-card:hover::before { left: 100%; }
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: #c4a2ff;
+      box-shadow: 0 20px 40px rgba(100, 80, 200, 0.35);
+    }
+    .project-icon {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #c4a2ff, #ffbc7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .project-tech { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #ffbc7a; margin: 0.8rem 0 0.6rem; }
+
+    /* Sound Artifact */
+    .artifact-area {
+      margin: 4rem 0;
+      padding: 2rem;
+      border-radius: 2rem;
+      background: linear-gradient(135deg, rgba(35, 30, 65, 0.85), rgba(15, 13, 40, 0.95));
+      border: 1px solid rgba(196, 162, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+    .artifact-area::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(196, 162, 255, 0.08), transparent 70%);
+      animation: rotateGlow 20s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .sound-wave-3d { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2rem 0; height: 80px; }
+    .wave-bar-3d {
+      width: 8px;
+      background: linear-gradient(to top, #c4a2ff, #ffbc7a);
+      border-radius: 10px;
+      transition: height 0.08s ease;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(196, 162, 255, 0.5);
+    }
+    @keyframes pulseWave { 0% { height: 15px; opacity: 0.5; } 100% { height: 55px; opacity: 1; } }
+
+    .play-btn-animated {
+      background: linear-gradient(135deg, rgba(196, 162, 255, 0.2), rgba(255, 188, 122, 0.2));
+      border: 1px solid #c4a2ff;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      color: #c4a2ff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .play-btn-animated:hover {
+      background: linear-gradient(135deg, #c4a2ff, #ffbc7a);
+      color: #0a0a1a;
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(196, 162, 255, 0.6);
+    }
+
+    /* Stats Cards */
+    .stats-container { display: flex; gap: 2rem; justify-content: space-around; flex-wrap: wrap; margin: 3rem 0; }
+    .stat-card {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(20, 18, 40, 0.6);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(196, 162, 255, 0.3);
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 150px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: #c4a2ff;
+      background: rgba(35, 33, 65, 0.7);
+      box-shadow: 0 10px 30px rgba(100, 80, 200, 0.25);
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c4a2ff, #ffbc7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Contact */
+    .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 2rem 0; }
+    .contact-item {
+      background: rgba(20, 18, 45, 0.6);
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      color: #e0dcf0;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(196, 162, 255, 0.35);
+      transition: all 0.3s ease;
+    }
+    .contact-item:hover {
+      border-color: #c4a2ff;
+      background: rgba(196, 162, 255, 0.15);
+      transform: translateY(-3px) scale(1.05);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(100, 80, 200, 0.3);
+    }
+
+    footer { text-align: center; padding-top: 3rem; border-top: 1px solid rgba(196, 162, 255, 0.25); }
+    .btn { padding: 0.8rem 2rem; border-radius: 40px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: linear-gradient(135deg, #c4a2ff, #ffbc7a); color: #0a0a1a; border: none; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(196, 162, 255, 0.5); }
+    .btn-outline { border: 1px solid #c4a2ff; color: #c4a2ff; }
+    .btn-outline:hover { background: rgba(196, 162, 255, 0.15); transform: translateY(-3px); }
+    .section-title { font-size: 2rem; margin: 2rem 0 1rem; color: #e0dcf0; }
+
+    @media (max-width: 768px) {
+      .container { padding: 5rem 1rem 2rem; }
+      .nav-container { flex-direction: column; }
+      .nav-links { gap: 1.5rem; justify-content: center; }
+      .profile-section { flex-direction: column; text-align: center; }
+      .stats-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENHANCED BACKGROUND LAYERS -->
+<div class="animated-bg"></div>
+<div class="luminous-orb orb-1"></div>
+<div class="luminous-orb orb-2"></div>
+<div class="luminous-orb orb-3"></div>
+<div class="luminous-orb orb-4"></div>
+<div class="grid-overlay"></div>
+<div class="noise-overlay"></div>
+
+<!-- NEW MINIMALIST NAVIGATION BAR (Inspired by Pinterest reference) -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="logo">✦ JM</div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link">HOME</a>
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#projects" class="nav-link">PROJECTS</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </div>
+  </div>
+</nav>
+
+<div class="custom-cursor" id="customCursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<div class="container">
+  <!-- HOME Section -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-badge" id="interactiveBadge">✦ INTERACTIVE · IT STUDENT · CREATIVE TECH ✦</div>
+      <h1 id="glitchText">Jessa Mae Gil<br><span style="font-size: 0.9rem; background: none;">crafting digital experiences that respond to you</span></h1>
+      <div class="hero-tagline">
+        IT student specializing in interactive systems, real-time graphics, and human-computer interaction. 
+        I build interfaces that feel alive  every hover, click, and sound creates a unique digital poetry.
+      </div>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-mouse-pointer"></i> Explore Interactive Work</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-waveform"></i> Connect</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT Section (Profile + Stats) -->
+  <section id="about">
+    <!-- Interactive 3D Profile Card -->
+    <div class="profile-3d" id="profileCard">
+      <div class="profile-card-3d">
+        <div class="profile-section">
+          <div class="profile-image-wrapper">
+            <img class="profile-img" src="a5179d5a-a856-410b-9844-67ff1a779e16.jpg" alt="Jessa Mae Gil profile" id="profileImg">
+          </div>
+          <div class="profile-info">
+            <h2 style="font-size: 2rem;">Jessa Mae Gil</h2>
+            <div class="profile-title"><i class="fas fa-laptop-code"></i> B.S. Information Technology | Interactive Media Lab</div>
+            <p>Third-year IT student passionate about creating reactive, immersive web experiences. Currently researching real-time user interaction patterns and developing open-source interactive frameworks. Featured in multiple tech showcases.</p>
+            <div class="skills-grid">
+              <span class="skill-tag">HTML </span>
+              <span class="skill-tag">css</span>
+              <span class="skill-tag">Web Audio API</span>
+              <span class="skill-tag">Python / FastAPI</span>
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">PHP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Stats Counter -->
+    <div class="stats-container">
+      <div class="stat-card" data-target="15">
+        <div class="stat-number" id="stat1">0</div>
+        <div>Projects Completed</div>
+      </div>
+      <div class="stat-card" data-target="8">
+        <div class="stat-number" id="stat2">0</div>
+        <div>Interactive Installations</div>
+      </div>
+      <div class="stat-card" data-target="5000">
+        <div class="stat-number" id="stat3">0</div>
+        <div>Hours of Code</div>
+      </div>
+      <div class="stat-card" data-target="12">
+        <div class="stat-number" id="stat4">0</div>
+        <div>Tech Awards</div>
+      </div>
+    </div>
+
+    <!-- Specialties Section -->
+    <h2 class="section-title">✦ interactive specialties</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-hand-peace"></i></div>
+        <h3>Gesture Recognition UI</h3>
+        <div class="project-tech">TensorFlow.js · MediaPipe</div>
+        <p>Hand-tracking interface that responds to finger movements, allowing touchless control of web applications.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-volume-up"></i></div>
+        <h3>Reactive Soundscapes</h3>
+        <div class="project-tech">Web Audio · Matter.js</div>
+        <p>Physics-based particles that generate spatial audio as they collide — turn your cursor into an instrument.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-cube"></i></div>
+        <h3>3D Interactive Portfolio</h3>
+        <div class="project-tech">Three.js · React Three Fiber</div>
+        <p>Immersive 3D environment where visitors navigate through interactive skill spheres and project galleries.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS Section -->
+  <section id="projects">
+    <h2 class="section-title">✦ featured interactive projects</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-project="quelaín">
+        <div class="project-icon"><i class="fas fa-crystal-ball"></i></div>
+        <h3>JSound Interactive Synth</h3>
+        <div class="project-tech">Web Audio · Canvas API · GSAP</div>
+        <p>Browser-based instrument with real-time wave visualization. Move your mouse to modulate frequency and create unique soundscapes.</p>
+      </div>
+      <div class="project-card" data-project="vr">
+        <div class="project-icon"><i class="fas fa-vr-cardboard"></i></div>
+        <h3>WebXR Experience Lab</h3>
+        <div class="project-tech">Three.js · WebXR · GLSL</div>
+        <p>Virtual gallery with interactive exhibits that react to gaze and hand tracking. Featured in AWWWARDS.</p>
+      </div>
+      <div class="project-card" data-project="ai">
+        <div class="project-icon"><i class="fas fa-brain"></i></div>
+        <h3>Emotion Reactive Interface</h3>
+        <div class="project-tech">TensorFlow · Face-API · React</div>
+        <p>AI-powered UI that adapts color, sound, and layout based on detected facial expressions.</p>
+      </div>
+      <div class="project-card" data-project="particle">
+        <div class="project-icon"><i class="fas fa-charging-station"></i></div>
+        <h3>Particle Symphony</h3>
+        <div class="project-tech">Canvas · Web Audio · Physics</div>
+        <p>10,000 particles that dance to music and respond to mouse position — a visual representation of sound.</p>
+      </div>
+    </div>
+
+    <!-- Interactive Quelaín Sound Artifact -->
+    <div class="artifact-area" id="artifactSection">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;">
+        <div style="font-size: 1.7rem; font-weight: 600;"><i class="fas fa-head-side-vr"></i> 𖦹 JSound · Live Resonance Engine</div>
+        <span style="font-size: 0.7rem; background: rgba(196,162,255,0.2); padding: 4px 12px; border-radius: 30px;">move mouse over waves → realtime audio modulation</span>
+      </div>
+      <p style="margin: 1rem 0 1rem;">An interactive homage to the celestial Quelaín instrument. The "metallic neck" synthesizer responds to your cursor — each movement through the wave field creates unique harmonic textures. Click the button to activate the resonance engine.</p>
+      <div class="sound-wave-3d" id="interactiveWaveContainer"></div>
+      <button class="play-btn-animated" id="interactiveSoundBtn"><i class="fas fa-play-circle"></i>  Activate Resonance Engine</button>
+      <div style="margin-top: 1rem; font-size: 0.75rem; color: #c4a2ffaa;">
+        🎵 Interactive research prototype — exploring physical modeling synthesis and real-time audio-visual feedback loops.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT Section -->
+  <section id="contact">
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 2rem 0;">
+      <div class="glass-card" style="padding: 1rem 1.5rem; flex: 1; text-align: center;">
+        <i class="fas fa-trophy" style="color: #c4a2ff; font-size: 1.5rem;"></i>
+        <strong> Grand Prize 2024</strong> — Best Interactive Experience
+      </div>
+      <div class="glass-card" style="padding: 1rem 1.5rem; flex: 1; text-align: center;">
+        <i class="fas fa-chalkboard-user" style="color: #c4a2ff; font-size: 1.5rem;"></i>
+        <strong>Interactive Design TA</strong> — Creative Coding Course
+      </div>
+      <div class="glass-card" style="padding: 1rem 1.5rem; flex: 1; text-align: center;">
+        <i class="fas fa-globe" style="color: #c4a2ff; font-size: 1.5rem;"></i>
+        <strong>Open Source Maintainer</strong> — Web Audio Framework
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding: 2rem; text-align: center;">
+      <h3 style="font-size: 1.8rem;">Let's build something interactive</h3>
+      <p style="margin: 0.5rem 0 1rem;">IT student + interactive developer | Available for freelance and research collaborations</p>
+      <div class="contact-links">
+        <a href="#" class="contact-item"><i class="fab fa-github"></i> github/jessa-interactive</a>
+        <a href="#" class="contact-item"><i class="fab fa-linkedin-in"></i> linkedin.com/in/jessamae-gil</a>
+        <a href="#" class="contact-item"><i class="fas fa-envelope"></i> jessamaegil@smcbi.edu.ph</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>✦ Jessa Mae Gil — IT student & interactive experience architect. Every interface tells a story, every interaction creates resonance.</p>
+    <p style="margin-top: 0.5rem;">© 2026 — JSound-inspired interactive portfolio | All systems respond to you</p>
+  </footer>
+</div>
+
+<script>
+  // Smooth scroll for navigation links
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Custom cursor with trail effect
+  const cursor = document.getElementById('customCursor');
+  const trail = document.getElementById('cursorTrail');
+  
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top = e.clientY - 6 + 'px';
+    setTimeout(() => {
+      trail.style.left = e.clientX + 'px';
+      trail.style.top = e.clientY + 'px';
+    }, 50);
+  });
+
+  // Hover effect on interactive elements
+  const interactiveElements = document.querySelectorAll('a, button, .project-card, .skill-tag, .contact-item, .btn, .nav-link');
+  interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '28px';
+      cursor.style.height = '28px';
+      cursor.style.mixBlendMode = 'normal';
+      trail.style.width = '70px';
+      trail.style.height = '70px';
+      trail.style.border = '1.5px solid #c4a2ff';
+      trail.style.boxShadow = '0 0 20px rgba(196, 162, 255, 0.4)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      cursor.style.mixBlendMode = 'difference';
+      trail.style.width = '40px';
+      trail.style.height = '40px';
+      trail.style.border = '1.5px solid rgba(196, 162, 255, 0.5)';
+      trail.style.boxShadow = 'none';
+    });
+  });
+
+  // Generate interactive wave bars
+  const waveContainer = document.getElementById('interactiveWaveContainer');
+  for (let i = 0; i < 16; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'wave-bar-3d';
+    bar.style.height = '30px';
+    bar.style.width = '8px';
+    bar.style.animation = `pulseWave ${0.8 + Math.random() * 0.6}s infinite alternate`;
+    waveContainer.appendChild(bar);
+  }
+  
+  const waveBars = document.querySelectorAll('.wave-bar-3d');
+  const artifact = document.getElementById('artifactSection');
+  
+  artifact.addEventListener('mousemove', (e) => {
+    const rect = artifact.getBoundingClientRect();
+    const xPercent = (e.clientX - rect.left) / rect.width;
+    waveBars.forEach((bar, idx) => {
+      const intensity = Math.sin(xPercent * Math.PI * 2 + idx) * 0.5 + 0.5;
+      const height = 20 + intensity * 55;
+      bar.style.height = `${height}px`;
+      bar.style.opacity = 0.6 + intensity * 0.4;
+    });
+  });
+  
+  artifact.addEventListener('mouseleave', () => {
+    waveBars.forEach(bar => {
+      bar.style.height = '30px';
+      bar.style.opacity = '0.7';
+    });
+  });
+
+  // Web Audio Synthesis
+  let audioCtx = null;
+  let isPlayingSound = false;
+  let currentOsc = null;
+  let currentGain = null;
+  let currentFilter = null;
+  
+  function initAudio() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  
+  function startInteractiveSound() {
+    if (!audioCtx) initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    if (isPlayingSound) {
+      if (currentOsc) {
+        currentOsc.stop();
+        currentOsc.disconnect();
+      }
+      if (currentGain) currentGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+      isPlayingSound = false;
+      const btn = document.getElementById('interactiveSoundBtn');
+      btn.innerHTML = '<i class="fas fa-play-circle"></i>  Activate Resonance Engine';
+      return;
+    }
+    
+    const ctx = audioCtx;
+    currentGain = ctx.createGain();
+    currentGain.gain.value = 0.2;
+    currentGain.connect(ctx.destination);
+    
+    currentOsc = ctx.createOscillator();
+    currentOsc.type = 'sine';
+    currentOsc.frequency.value = 220;
+    
+    currentFilter = ctx.createBiquadFilter();
+    currentFilter.type = 'bandpass';
+    currentFilter.frequency.value = 800;
+    currentFilter.Q.value = 8;
+    
+    currentOsc.connect(currentFilter);
+    currentFilter.connect(currentGain);
+    currentOsc.start();
+    
+    const modulateFrequency = (e) => {
+      if (!currentOsc) return;
+      const xPercent = e.clientX / window.innerWidth;
+      const freq = 180 + xPercent * 400;
+      currentOsc.frequency.value = freq;
+      if (currentFilter) currentFilter.frequency.value = 500 + xPercent * 600;
+    };
+    
+    document.addEventListener('mousemove', modulateFrequency);
+    
+    setTimeout(() => {
+      if (currentGain) currentGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8);
+      setTimeout(() => {
+        if (currentOsc) {
+          currentOsc.stop();
+          currentOsc.disconnect();
+          currentOsc = null;
+        }
+        document.removeEventListener('mousemove', modulateFrequency);
+        isPlayingSound = false;
+        const btn = document.getElementById('interactiveSoundBtn');
+        btn.innerHTML = '<i class="fas fa-play-circle"></i>  Activate Resonance Engine';
+      }, 1000);
+    }, 8000);
+    
+    isPlayingSound = true;
+    const btn = document.getElementById('interactiveSoundBtn');
+    btn.innerHTML = '<i class="fas fa-stop-circle"></i>  Stop Resonance · Mouse moves modulate frequency';
+  }
+  
+  document.getElementById('interactiveSoundBtn')?.addEventListener('click', startInteractiveSound);
+  
+  // Animated counter on scroll
+  function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 50;
+    const interval = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        element.innerText = target;
+        clearInterval(interval);
+      } else {
+        element.innerText = Math.floor(current);
+      }
+    }, 30);
+  }
+  
+  const observerOptions = { threshold: 0.5 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const stat = entry.target;
+        const target = parseInt(stat.parentElement.dataset.target);
+        if (target && !stat.dataset.animated) {
+          stat.dataset.animated = 'true';
+          animateCounter(stat, target);
+        }
+      }
+    });
+  }, observerOptions);
+  
+  document.querySelectorAll('.stat-number').forEach(stat => observer.observe(stat));
+  
+  // 3D tilt for profile card
+  const profileCard = document.querySelector('.profile-card-3d');
+  profileCard.addEventListener('mousemove', (e) => {
+    const rect = profileCard.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 20;
+    const rotateY = (centerX - x) / 20;
+    profileCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  
+  profileCard.addEventListener('mouseleave', () => {
+    profileCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+  });
+  
+  // Generate floating particles
+  for (let i = 0; i < 80; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.width = Math.random() * 6 + 2 + 'px';
+    particle.style.height = particle.style.width;
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 15 + 's';
+    particle.style.animationDuration = 12 + Math.random() * 25 + 's';
+    document.body.appendChild(particle);
+  }
+  
+  // Navbar background change on scroll
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar.style.background = 'rgba(8, 8, 18, 0.9)';
+      navbar.style.backdropFilter = 'blur(25px)';
+    } else {
+      navbar.style.background = 'rgba(8, 8, 18, 0.75)';
+      navbar.style.backdropFilter = 'blur(20px)';
+    }
+  });
+</script>
+</body>
+</html>
